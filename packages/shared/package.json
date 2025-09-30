@@ -1,0 +1,37 @@
+{
+  "name": "@alphaedit/shared",
+  "version": "1.0.0",
+  "description": "AlphaEdit Shared Types and Utilities",
+  "main": "index.ts",
+  "types": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "lint": "eslint . --ext .ts,.tsx",
+    "lint:fix": "eslint . --ext .ts,.tsx --fix"
+  },
+  "exports": {
+    ".": "./index.ts",
+    "./types/storage": "./types/storage.ts",
+    "./types/video": "./types/video.ts",
+    "./types/timeline-ui": "./types/timeline-ui.ts",
+    "./types/thumbnail": "./types/thumbnail.ts",
+    "./utils/storage-utils": "./utils/storage-utils.ts",
+    "./constants/storage": "./constants/storage.ts",
+    "./constants/video": "./constants/video.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "eslint": "^8.56.0",
+    "@typescript-eslint/eslint-plugin": "^6.16.0",
+    "@typescript-eslint/parser": "^6.16.0"
+  },
+  "keywords": [
+    "shared",
+    "types",
+    "utilities",
+    "video-editor"
+  ],
+  "author": "AlphaEdit Team",
+  "license": "MIT"
+}

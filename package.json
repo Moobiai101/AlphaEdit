@@ -1,0 +1,48 @@
+{
+  "name": "alphaedit-monorepo",
+  "version": "1.0.0",
+  "description": "AlphaEdit - AI-Powered Video Editor Monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run --workspace @alphaedit/web dev",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "type-check": "npm run type-check --workspaces",
+    "test": "npm run test --workspaces",
+    "clean": "npm run clean --workspaces",
+    "install-all": "npm install --workspaces"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "keywords": [
+    "video-editor",
+    "ai",
+    "monorepo",
+    "cloudflare-workers",
+    "nextjs",
+    "react-native"
+  ],
+  "author": "AlphaEdit Team",
+  "license": "MIT",
+  "dependencies": {
+    "@types/fabric": "^5.3.10",
+    "@types/video.js": "^7.3.58",
+    "@types/wavesurfer.js": "^6.0.12",
+    "@videojs/themes": "^1.0.1",
+    "@wavesurfer/react": "^1.0.11",
+    "fabric": "^6.7.1",
+    "video.js": "^8.23.4",
+    "wavesurfer.js": "^7.10.1"
+  }
+}

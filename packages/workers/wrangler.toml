@@ -1,0 +1,87 @@
+name = "alphaedit-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+# KV Namespaces for rate limiting and caching
+[[kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "1ba0eba07d1e452087fec35687efa239"
+preview_id = "ce0107a5e357423b893af08c133cb82d"
+
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "7364e9b9f74e48e9a8b6e2a0f0c802ba"
+preview_id = "446835644bda42679912f85de0213eb6"
+
+# D1 Database (if needed for additional caching)
+[[d1_databases]]
+binding = "CACHE_DB"
+database_name = "alphaEdit-cache"
+database_id = "cache_production"
+
+# Environment Variables
+[vars]
+ENVIRONMENT = "production"
+API_VERSION = "v1"
+CORS_ORIGINS = "https://alphaEdit.app,https://app.alphaEdit.com"
+
+# Staging Environment
+[env.staging]
+name = "alphaedit-api-staging"
+vars = { ENVIRONMENT = "staging", CORS_ORIGINS = "https://staging.alphaEdit.app", API_VERSION = "v1" }
+
+[[env.staging.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "1ba0eba07d1e452087fec35687efa239"
+
+[[env.staging.kv_namespaces]]
+binding = "CACHE_KV"
+id = "7364e9b9f74e48e9a8b6e2a0f0c802ba"
+
+# Development Environment
+[env.development]
+name = "alphaedit-api-dev"
+vars = { ENVIRONMENT = "development", CORS_ORIGINS = "*", API_VERSION = "v1" }
+
+[[env.development.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "1ba0eba07d1e452087fec35687efa239"
+
+[[env.development.kv_namespaces]]
+binding = "CACHE_KV"
+id = "7364e9b9f74e48e9a8b6e2a0f0c802ba"
+
+# Production Environment
+[env.production]
+name = "alphaedit-api"
+vars = { ENVIRONMENT = "production", CORS_ORIGINS = "https://alphaEdit.app,https://app.alphaEdit.com", API_VERSION = "v1" }
+
+[[env.production.kv_namespaces]]
+binding = "RATE_LIMIT_KV"
+id = "1ba0eba07d1e452087fec35687efa239"
+
+[[env.production.kv_namespaces]]
+binding = "CACHE_KV"
+id = "7364e9b9f74e48e9a8b6e2a0f0c802ba"
+
+# Security and Performance Settings
+
+# Route patterns
+routes = [
+  { pattern = "api.alphaEdit.app/*", zone_name = "alphaEdit.app" },
+  { pattern = "api.alphaEdit.com/*", zone_name = "alphaEdit.com" }
+]
+
+# Limits and quotas
+[limits]
+cpu_ms = 50000
+memory_mb = 128
+
+
+# wrangler.toml (wrangler v3.88.0^)
+[observability.logs]
+enabled = true
+
+
+
